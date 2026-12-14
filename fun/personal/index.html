@@ -79,7 +79,7 @@ form button{font:700 17px "Space Grotesk",sans-serif;height:56px;border-radius:1
 .prog i.on{background:#fff}
 .nav{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:5;flex-wrap:wrap;padding:0 16px}
 .nav button{font:700 16px "Space Grotesk",sans-serif;height:44px;border-radius:999px;border:2px solid var(--p);background:var(--g);color:var(--p);padding:0 18px;cursor:pointer}
-.nav .mine{background:var(--red);border-color:var(--red);color:#fff8ef}
+
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}}
@@ -111,13 +111,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
    <text x="510" y="197" text-anchor="middle" font-family="Bowlby One" font-size="20" fill="#e8412c">M</text>
   </svg>
   <h1>Your 2026 statement from the Bank of Monish</h1>
-  <p>One card, eleven months of "I'll Splitwise you". Tap Next for the group's year, or jump straight to your own statement.</p>
+  <p>One card, eleven months of "I'll Splitwise you". Tell the Bank who you are to open your year.</p>
+  <form id="f" autocomplete="off">
+   <label for="name">Account holder name</label>
+   <input id="name" name="name" type="text" placeholder="First name" required>
+   <button type="submit">Open</button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
  </div>
 </section>
 
 <section class="s paper" id="total">
  <div class="guil" style="color:var(--g)"></div>
  <div class="in">
+  <p class="lab" id="hi"></p>
   <p class="lab">Total fronted for the squad, Jan 5 to Nov 30</p>
   <p class="big" style="color:var(--g)">$18,926.52</p>
   <span class="stamp">Paid by Monish</span>
@@ -180,33 +187,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <section class="s" id="mine">
  <div class="guil" style="color:var(--mint)"></div>
- <div class="in" id="gate">
-  <p class="lab">Account holders only</p>
-  <h1>Your personal statement</h1>
-  <p>Your own numbers stay behind the counter. Type your name to open your receipt.</p>
-  <form id="f" autocomplete="off">
-   <label for="name">Account holder name</label>
-   <input id="name" name="name" type="text" placeholder="First name" required>
-   <button type="submit">Open</button>
-  </form>
-  <p class="msg" id="msg" role="status"></p>
- </div>
- <div class="in" id="card" hidden></div>
-</section>
-
-<section class="s red" id="end">
  <div class="in">
-  <p class="lab">Statement closed</p>
-  <h1>Interest charged: zero. Interest earned: you guys.</h1>
-  <span class="stamp">See you in 2027</span>
-  <p>Same card. Same Splitwise. Probably more Lyfts.</p>
+  <p class="lab">And finally, the account holder</p>
+  <div id="card"></div>
+  <button type="button" class="ghost" id="again">Not you? Start over</button>
  </div>
 </section>
 
 </main>
-<nav class="nav">
+<nav class="nav" id="nav">
  <button id="prev" type="button" aria-label="Previous slide">Back</button>
- <button id="tomine" type="button" class="mine">My statement</button>
  <button id="next" type="button" aria-label="Next slide">Next</button>
 </nav>
 
@@ -262,31 +252,36 @@ const receipt=f=>`<div class="rcpt">
  <p class="note">${esc(f.note)}</p>
  <p class="foot">Thank you for banking with Monish.<br>Interest charged: zero. See you in 2027.</p>
 </div>`;
-const reset=()=>{$('card').innerHTML='';$('card').hidden=true;$('gate').hidden=false;$('msg').textContent='';$('name').value='';$('name').focus()};
-const show=html=>{$('gate').hidden=true;const c=$('card');c.innerHTML=html+'<button type="button" class="ghost" id="lock">Close statement</button>';c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');$('lock').addEventListener('click',reset);$('mine').scrollTop=0};
-$('f').addEventListener('submit',e=>{
- e.preventDefault();
- const q=norm($('name').value);
- if(!q)return;
- const f=F.find(x=>norm(x.n)===q);
- if(f)return show(receipt(f));
- const g=guests.find(x=>norm(x)===q);
- if(g)return show(`<div class="guest"><p class="lab">Account type: guest star</p><h2 style="font-size:clamp(30px,8vw,44px)">${esc(g)}, you made the books</h2><span class="stamp">Special guest</span><p>You showed up on the Bank of Monish statement this year. Full statements went to the six regulars, but the Bank remembers every tab.</p></div>`);
- $('msg').textContent="No account under that name. Check the spelling and try your first name.";
-});
-
 const deck=$('deck'), slides=[...deck.children];
 $('prog').innerHTML=slides.map(()=>'<i></i>').join('');
 const bars=[...$('prog').children];
 const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
-const sync=()=>{const i=cur();bars.forEach((b,j)=>b.classList.toggle('on',j<=i));$('tomine').hidden=slides[i]?.id==='mine'};
+const sync=()=>{const i=cur();bars.forEach((b,j)=>b.classList.toggle('on',j<=i));$('next').hidden=i===slides.length-1};
+const lock=on=>{slides.slice(1).forEach(s=>s.hidden=on);$('nav').hidden=on;$('prog').hidden=on};
+const guestCard=g=>`<div class="guest"><p class="lab">Account type: guest star</p><h2 style="font-size:clamp(30px,8vw,44px)">${esc(g)}, you made the books</h2><span class="stamp">Special guest</span><p>You showed up on the Bank of Monish statement this year. Full statements went to the six regulars, but the Bank remembers every tab.</p></div>`;
+
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=norm($('name').value);
+ if(!q)return;
+ const f=F.find(x=>norm(x.n)===q), g=guests.find(x=>norm(x)===q);
+ if(!f&&!g){$('msg').textContent="No account under that name. Check the spelling and try your first name.";return}
+ $('msg').textContent='';
+ $('card').innerHTML=f?receipt(f):guestCard(g);
+ $('hi').textContent=`Welcome back, ${f?f.n:g}.`;
+ $('name').blur();
+ lock(false);
+ requestAnimationFrame(()=>go(1));
+});
+$('again').addEventListener('click',()=>{lock(true);deck.scrollLeft=0;$('card').innerHTML='';$('name').value='';sync();$('name').focus()});
+
 let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(sync,80)});
 $('prev').addEventListener('click',()=>go(cur()-1));
 $('next').addEventListener('click',()=>go(cur()+1));
-$('tomine').addEventListener('click',()=>{go(slides.indexOf($('mine')));setTimeout(()=>{if(!$('gate').hidden)$('name').focus({preventScroll:true})},450)});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||$('nav').hidden)return;if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
 addEventListener('resize',()=>{const i=cur();requestAnimationFrame(()=>{deck.scrollLeft=i*deck.clientWidth})});
+lock(true);
 sync();
 }
 </script>
