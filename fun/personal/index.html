@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bank of Monish wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#0d3b2a;--g2:#14563d;--mint:#b8f0c2;--p:#efeadb;--ink:#0d2a1f;--red:#e8412c;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--g);color:var(--p);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden}
+h1,h2,.big{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}
+h1{font-size:clamp(34px,7.5vw,60px)}
+h2{font-size:clamp(30px,6vw,48px)}
+p{margin:0}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;position:relative;display:grid;place-items:center;padding:56px max(16px,5vw) 88px}
+.in{width:100%;max-width:560px;display:grid;gap:20px;position:relative;z-index:1}
+.paper{background:var(--p);color:var(--ink)}
+.mint{background:var(--mint);color:var(--ink)}
+.red{background:var(--red);color:#fff8ef}
+.guil{position:absolute;inset:0;opacity:.13;pointer-events:none;background:
+ repeating-radial-gradient(circle at 0 0,transparent 0 14px,currentColor 15px 16px),
+ repeating-radial-gradient(circle at 100% 100%,transparent 0 14px,currentColor 15px 16px)}
+.lab{font-size:15px;font-weight:700;opacity:.8}
+.big{font-size:clamp(50px,14vw,104px)}
+.stamp{display:inline-block;justify-self:start;border:4px solid var(--red);color:var(--red);padding:4px 14px;border-radius:8px;font-family:"Bowlby One",sans-serif;font-size:clamp(18px,4vw,24px);transform:rotate(-6deg)}
+.red .stamp{border-color:#fff8ef;color:#fff8ef}
+.stamp.g{border-color:var(--g2);color:var(--g2)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:rgba(0,0,0,.18);border-radius:999px;padding:6px 14px;font-weight:500}
+.paper .chip,.mint .chip{background:rgba(13,59,42,.1)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 72px;gap:10px;align-items:center;font-weight:500}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--g2)}
+.bar.hot i{background:var(--red)}
+.bar.hot{font-weight:700}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.spots{display:grid;gap:10px}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 16px;border:2px solid currentColor;border-radius:12px}
+.spot strong{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:22px}
+.spot span{opacity:.8;font-size:15px}
+.spot em{font-style:normal;font-weight:700;font-size:20px;grid-row:span 2;align-self:center}
+.bill{width:100%;transform:rotate(-4deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))}
+/* gate */
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+label{grid-column:1/-1;font-weight:700}
+input{font:500 18px "Space Grotesk",sans-serif;height:56px;border-radius:12px;border:3px solid var(--p);background:var(--p);color:var(--ink);padding:0 16px}
+form button{font:700 17px "Space Grotesk",sans-serif;height:56px;border-radius:12px;border:3px solid var(--p);background:var(--red);color:#fff8ef;padding:0 20px;cursor:pointer}
+.ghost{font:700 16px "Space Grotesk",sans-serif;height:48px;border-radius:999px;border:2px solid var(--p);background:transparent;color:var(--p);padding:0 18px;cursor:pointer;justify-self:center}
+.msg{min-height:1.5em;font-weight:700;color:var(--gold)}
+/* receipt */
+.rcpt{background:#fffdf6;color:#1b1b1b;padding:24px 22px 30px;border-radius:4px 4px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,radial-gradient(circle 8px at 8px 12px,#0000 7.5px,#000 8px) bottom left/16px 12px repeat-x;
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,radial-gradient(circle 8px at 8px 12px,#0000 7.5px,#000 8px) bottom left/16px 12px repeat-x}
+.rcpt h2{font-size:clamp(34px,9vw,52px);color:var(--g)}
+.who{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;border-bottom:2px dashed #999;padding-bottom:10px;margin-bottom:12px}
+.tot{display:flex;justify-content:space-between;align-items:end;gap:8px;border-top:2px dashed #999;border-bottom:2px dashed #999;padding:10px 0;margin:12px 0}
+.tot .big{font-size:clamp(38px,11vw,62px);color:var(--g)}
+.li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px}
+.li span:last-child{font-weight:700;text-align:right}
+.rcpt .stamp{position:absolute;right:16px;top:70px;transform:rotate(9deg);background:#fffdf6cc}
+.note{font-size:14px;color:#555;margin-top:10px}
+.foot{font-size:14px;text-align:center;color:#555;margin-top:16px;border-top:2px dashed #999;padding-top:12px}
+.guest{background:var(--p);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:12px}
+/* awards */
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.a{background:var(--p);color:var(--ink);border-radius:14px;padding:14px 16px;display:grid;gap:2px;box-shadow:0 4px 0 var(--g2)}
+.a small{font-size:13px;font-weight:700;color:var(--red)}
+.a strong{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:22px}
+.a span{font-size:14px}
+/* nav */
+.prog{position:fixed;top:0;left:0;right:0;display:flex;gap:4px;padding:12px max(16px,5vw) 0;z-index:5;pointer-events:none}
+.prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);mix-blend-mode:difference}
+.prog i.on{background:#fff}
+.nav{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:5;flex-wrap:wrap;padding:0 16px}
+.nav button{font:700 16px "Space Grotesk",sans-serif;height:44px;border-radius:999px;border:2px solid var(--p);background:var(--g);color:var(--p);padding:0 18px;cursor:pointer}
+.nav .mine{background:var(--red);border-color:var(--red);color:#fff8ef}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck">
+
+<section class="s" id="start">
+ <div class="guil" style="color:var(--mint)"></div>
+ <div class="in">
+  <svg class="bill" viewBox="0 0 600 260" role="img" aria-label="A banknote from the Bank of Monish worth 18,926 dollars">
+   <defs><pattern id="gl" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="8" fill="none" stroke="#14563d" stroke-width="1"/></pattern>
+   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcebd0"/><stop offset="1" stop-color="#b9d8b0"/></linearGradient></defs>
+   <rect x="4" y="4" width="592" height="252" rx="14" fill="url(#bg)" stroke="#0d3b2a" stroke-width="6"/>
+   <rect x="20" y="20" width="560" height="220" rx="8" fill="url(#gl)" opacity=".5" stroke="#14563d" stroke-width="2"/>
+   <ellipse cx="300" cy="130" rx="78" ry="92" fill="#efeadb" stroke="#0d3b2a" stroke-width="4"/>
+   <circle cx="300" cy="112" r="30" fill="#14563d"/>
+   <path d="M244 200c8-40 30-56 56-56s48 16 56 56" fill="#14563d"/>
+   <path d="M282 106q18 14 36 0" stroke="#efeadb" stroke-width="3" fill="none"/>
+   <text x="300" y="218" text-anchor="middle" font-family="Bowlby One" font-size="13" fill="#0d3b2a">MONISH</text>
+   <text x="44" y="70" font-family="Bowlby One" font-size="40" fill="#0d3b2a">$18,926</text>
+   <text x="44" y="96" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#0d3b2a">BANK OF MONISH</text>
+   <text x="556" y="70" text-anchor="end" font-family="Bowlby One" font-size="40" fill="#0d3b2a">2026</text>
+   <text x="556" y="96" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#0d3b2a">IN FRIENDS WE TRUST</text>
+   <text x="44" y="222" font-family="Space Grotesk" font-weight="700" font-size="14" fill="#e8412c">No. 0548-2026</text>
+   <circle cx="510" cy="190" r="30" fill="none" stroke="#e8412c" stroke-width="4"/>
+   <text x="510" y="197" text-anchor="middle" font-family="Bowlby One" font-size="20" fill="#e8412c">M</text>
+  </svg>
+  <h1>Your 2026 statement from the Bank of Monish</h1>
+  <p>One card, eleven months of "I'll Splitwise you". Tap Next for the group's year, or jump straight to your own statement.</p>
+ </div>
+</section>
+
+<section class="s paper" id="total">
+ <div class="guil" style="color:var(--g)"></div>
+ <div class="in">
+  <p class="lab">Total fronted for the squad, Jan 5 to Nov 30</p>
+  <p class="big" style="color:var(--g)">$18,926.52</p>
+  <span class="stamp">Paid by Monish</span>
+  <div class="row"><span class="chip">548 line items</span><span class="chip">239 tabs</span><span class="chip">20 friends</span></div>
+  <p>That's about $57 a day, every day, for the whole group.</p>
+ </div>
+</section>
+
+<section class="s" id="months">
+ <div class="in">
+  <h2>March went absolutely feral</h2>
+  <p>Puerto Rico made March the biggest month, with June right behind it.</p>
+  <div class="bars" id="mbars"></div>
+ </div>
+</section>
+
+<section class="s mint" id="spots">
+ <div class="in">
+  <h2>Your second homes</h2>
+  <div class="spots" id="spotlist"></div>
+ </div>
+</section>
+
+<section class="s red" id="weekend">
+ <div class="in">
+  <p class="lab">Most expensive day of the week</p>
+  <p class="big">Saturday</p>
+  <p>120 charges on Saturdays, 115 on Fridays. Tuesdays were the quietest, with 40.</p>
+  <span class="stamp">Weekend warriors</span>
+  <p>Busiest single day: <b>Jan 29</b>, a Puttshack night that took 17 separate line items to split.</p>
+ </div>
+</section>
+
+<section class="s paper" id="trips">
+ <div class="guil" style="color:var(--g)"></div>
+ <div class="in">
+  <h2>Two trips, one card</h2>
+  <div class="spots">
+   <div class="spot"><strong>Puerto Rico</strong><em>$3,672</em><span>March · the Airbnb alone was $1,979</span></div>
+   <div class="spot"><strong>Nashville</strong><em>$1,613</em><span>October · 5 people, $1,308 Airbnb, $402 car rental</span></div>
+  </div>
+  <span class="stamp g">Frequent flyer funds</span>
+ </div>
+</section>
+
+<section class="s" id="awards">
+ <div class="in">
+  <h2>The 2026 Bank Awards</h2>
+  <div class="aw" id="awlist"></div>
+ </div>
+</section>
+
+<section class="s mint" id="guests">
+ <div class="in">
+  <h2>Special guest stars</h2>
+  <p>Fourteen more people showed up on the statement this year.</p>
+  <div class="row" id="guestlist"></div>
+ </div>
+</section>
+
+<section class="s" id="mine">
+ <div class="guil" style="color:var(--mint)"></div>
+ <div class="in" id="gate">
+  <p class="lab">Account holders only</p>
+  <h1>Your personal statement</h1>
+  <p>Your own numbers stay behind the counter. Type your name to open your receipt.</p>
+  <form id="f" autocomplete="off">
+   <label for="name">Account holder name</label>
+   <input id="name" name="name" type="text" placeholder="First name" required>
+   <button type="submit">Open</button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+ </div>
+ <div class="in" id="card" hidden></div>
+</section>
+
+<section class="s red" id="end">
+ <div class="in">
+  <p class="lab">Statement closed</p>
+  <h1>Interest charged: zero. Interest earned: you guys.</h1>
+  <span class="stamp">See you in 2027</span>
+  <p>Same card. Same Splitwise. Probably more Lyfts.</p>
+ </div>
+</section>
+
+</main>
+<nav class="nav">
+ <button id="prev" type="button" aria-label="Previous slide">Back</button>
+ <button id="tomine" type="button" class="mine">My statement</button>
+ <button id="next" type="button" aria-label="Next slide">Next</button>
+</nav>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const months=[["Jan",2668.59],["Feb",826.53],["Mar",4108.59],["Apr",1175.49],["May",846.67],["Jun",3503.42],["Jul",1732.48],["Aug",555.58],["Sep",684.9],["Oct",2276.74],["Nov",547.53]];
+const mx=Math.max(...months.map(m=>m[1]));
+$('mbars').innerHTML=months.map(([m,v])=>`<div class="bar${v===mx?' hot':''}"><span>${m}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><b>$${Math.round(v).toLocaleString()}</b></div>`).join('');
+
+const spots=[["Ormsby's","13 nights out","$867"],["Mac's","14 rounds","$437"],["Regal","7 movie nights","$431"],["Lyft","37 rides, 81 seats","$423"],["Puttshack","7 visits","$361"],["DoorDash","11 lazy dinners","$317"]];
+$('spotlist').innerHTML=spots.map(([a,b,c])=>`<div class="spot"><strong>${esc(a)}</strong><em>${c}</em><span>${esc(b)}</span></div>`).join('');
+
+/* Public awards: names and fun facts only, never a person's dollar amount */
+const aw=[["Biggest tab","Navya","Top of the Bank's books"],["Most entries","Hariaksh","123 line items"],["Lyft royalty","Vaibhav","32 rides"],["Inseparable","Sia & Hariaksh","60 tabs together"],["Biggest single withdrawal","Navya","One June transfer for the ages"],["Big ticket item","Tvisha","A whole laptop on the Bank's card"],["Tiniest charge","Navya & Hariaksh","Tied, for a few cents each"],["Nashville era","Krisha","Half the year happened in one road trip"],["Biggest group night","Ormsby's, Jan 31","7 people on one tab"],["Last one in","Sia","Final entry of the year, Nov 30"]];
+$('awlist').innerHTML=aw.map(([a,b,c])=>`<div class="a"><small>${esc(a)}</small><strong>${esc(b)}</strong><span>${esc(c)}</span></div>`).join('');
+
+const guests=["Riya","Riya M","Zakk","Ieshita","Hitanshu","Anjani","Divisha","Stella","Yuvraj","Gryphon","Guru","Esha","Ari","Jheel"];
+$('guestlist').innerHTML=guests.map(g=>`<span class="chip">${esc(g)}</span>`).join('');
+
+const F=[
+ {n:"Navya",rank:1,title:"The Big Spender",stamp:"Platinum member",total:4936.59,items:87,days:62,
+  lines:[["Best month","June · $2,972"],["Biggest single charge","Sent money · $2,630.00"],["Top spot","Lyft · 11 rides"],["Favourite night","Friday"],["Ride or die","Hariaksh · 59 shared tabs"]],
+  note:"Single-handedly kept the Bank's lending desk open in June."},
+ {n:"Hariaksh",rank:2,title:"The Regular",stamp:"Most entries",total:3908.91,items:123,days:82,
+  lines:[["Best month","March · $903"],["Biggest single charge","Amazon haul · $706.76"],["Top spot","Lyft & Uber · 26 rides"],["Grocery runs","Publix · 9 trips"],["Ride or die","Sia · 60 shared tabs"]],
+  note:"123 line items, the most of anyone. Showed up on 82 different days."},
+ {n:"Sia",rank:3,title:"The Jetsetter",stamp:"Frequent flyer",total:3630.36,items:118,days:74,
+  lines:[["Best month","March · $1,032"],["Biggest single charge","Flight tickets · $447.00"],["Top category","Puerto Rico · $926"],["Favourite nights","Friday & Saturday, tied"],["Ride or die","Hariaksh · 60 shared tabs"]],
+  note:"Got a whole category in the books: \"Sia's Split\". Iconic."},
+ {n:"Vaibhav",rank:4,title:"The Lyft Loyalist",stamp:"Lyft royalty",total:2756.97,items:107,days:71,
+  lines:[["Best month","March · $1,290"],["Biggest single charge","PR Airbnb · $791.61"],["Rides","Lyft & Uber · 32 rides, $162"],["Favourite night","Saturday"],["Ride or die","Hariaksh · 53 shared tabs"]],
+  note:"Most rides of anyone. The back seat of a Lyft is basically an office at this point."},
+ {n:"Tvisha",rank:5,title:"The Big Ticket",stamp:"Tech investor",total:1752.39,items:40,days:31,
+  lines:[["Best month","January · $869"],["Biggest single charge","A whole laptop · $700.92"],["Top trip","Nashville · $420"],["Favourite night","Saturday"],["Ride or die","Hariaksh · 32 shared tabs"]],
+  note:"Opened the year with a laptop on the Bank's card. Strong start."},
+ {n:"Krisha",rank:6,title:"The Nashville Era",stamp:"Road tripper",total:757.21,items:31,days:28,
+  lines:[["Best month","October · $417"],["Biggest single charge","Nashville Airbnb · $261.60"],["Top trip","Nashville · $387"],["Favourite night","Thursday"],["Ride or die","Navya · 30 shared tabs"]],
+  note:"Low balance, high value. Half the year's total came from one road trip."}
+];
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+const receipt=f=>`<div class="rcpt">
+ <div class="who"><span>BANK OF MONISH</span><span>Account #${f.rank} of 6</span></div>
+ <p class="lab">2026 statement for</p>
+ <h2>${esc(f.n)}</h2>
+ <p style="font-weight:700;color:var(--red)">${esc(f.title)}</p>
+ <span class="stamp">${esc(f.stamp)}</span>
+ <div class="tot"><span class="lab">Owed the Bank</span><span class="big">${money(f.total)}</span></div>
+ ${[["Line items",f.items],["Days on the books",f.days],...f.lines].map(([a,b])=>`<div class="li"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}
+ <p class="note">${esc(f.note)}</p>
+ <p class="foot">Thank you for banking with Monish.<br>Interest charged: zero. See you in 2027.</p>
+</div>`;
+const reset=()=>{$('card').innerHTML='';$('card').hidden=true;$('gate').hidden=false;$('msg').textContent='';$('name').value='';$('name').focus()};
+const show=html=>{$('gate').hidden=true;const c=$('card');c.innerHTML=html+'<button type="button" class="ghost" id="lock">Close statement</button>';c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');$('lock').addEventListener('click',reset);$('mine').scrollTop=0};
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=norm($('name').value);
+ if(!q)return;
+ const f=F.find(x=>norm(x.n)===q);
+ if(f)return show(receipt(f));
+ const g=guests.find(x=>norm(x)===q);
+ if(g)return show(`<div class="guest"><p class="lab">Account type: guest star</p><h2 style="font-size:clamp(30px,8vw,44px)">${esc(g)}, you made the books</h2><span class="stamp">Special guest</span><p>You showed up on the Bank of Monish statement this year. Full statements went to the six regulars, but the Bank remembers every tab.</p></div>`);
+ $('msg').textContent="No account under that name. Check the spelling and try your first name.";
+});
+
+const deck=$('deck'), slides=[...deck.children];
+$('prog').innerHTML=slides.map(()=>'<i></i>').join('');
+const bars=[...$('prog').children];
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const sync=()=>{const i=cur();bars.forEach((b,j)=>b.classList.toggle('on',j<=i));$('tomine').hidden=slides[i]?.id==='mine'};
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(sync,80)});
+$('prev').addEventListener('click',()=>go(cur()-1));
+$('next').addEventListener('click',()=>go(cur()+1));
+$('tomine').addEventListener('click',()=>{go(slides.indexOf($('mine')));setTimeout(()=>{if(!$('gate').hidden)$('name').focus({preventScroll:true})},450)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+addEventListener('resize',()=>{const i=cur();requestAnimationFrame(()=>{deck.scrollLeft=i*deck.clientWidth})});
+sync();
+}
+</script>
+</body>
+</html>
