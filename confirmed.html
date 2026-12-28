@@ -6,93 +6,36 @@
 <title>SIDE QUEST · Email Confirmed</title>
 <meta name="robots" content="noindex" />
 <meta name="description" content="Your Side Quest email is confirmed. Open the app and start your first quest." />
+<meta name="theme-color" content="#0b0d10" />
+<link rel="stylesheet" href="/assets/sq.css" />
 <style>
-  :root {
-    --bg: #0b0d10;
-    --panel: #101317;
-    --fg: #f4f4f2;
-    --dim: #9aa3ad;
-    --line: #262b31;
-    --accent: #ff5b1a;
-    --accent-2: #2ee6a6;
-    --danger: #ff6b6b;
-    --mono: "SFMono-Regular", "JetBrains Mono", "Menlo", "Consolas", monospace;
-    --sans: -apple-system, "Helvetica Neue", "Arial", sans-serif;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    min-height: 100vh;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(255,91,26,0.12), transparent 60%),
-      radial-gradient(900px 500px at -10% 20%, rgba(46,230,166,0.07), transparent 55%),
-      var(--bg);
-    background-attachment: fixed;
-    color: var(--fg);
-    font-family: var(--sans);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    display: flex;
-    flex-direction: column;
-  }
-  ::selection { background: var(--accent); color: #0a0a0a; }
-  .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 28px; }
-
-  header.bar { border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
-  header.bar .wrap { display: flex; align-items: center; height: 56px; }
-  .brand { font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; font-weight: 700; color: var(--fg); text-decoration: none; }
-  .brand b { background: var(--accent); color: #0a0a0a; padding: 2px 5px; }
-
-  main { flex: 1; display: flex; align-items: center; padding: 72px 0; }
-  .card {
-    max-width: 520px; margin: 0 auto; text-align: center;
-    background: var(--panel); border: 1px solid var(--line);
-    padding: 44px 32px 36px;
-  }
-  .stamp {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.28em;
-    text-transform: uppercase; color: var(--accent-2);
-    display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px;
-  }
-  .stamp i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); display: inline-block; }
-  .stamp.bad { color: var(--danger); }
-  .stamp.bad i { background: var(--danger); }
-
-  h1 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; font-size: 34px; margin-bottom: 14px; }
-  p.sub { color: var(--dim); font-size: 15px; margin-bottom: 30px; }
-
-  .btn {
-    display: inline-block; font-family: var(--mono); font-size: 12px;
-    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
-    background: var(--accent); color: #0a0a0a; text-decoration: none;
-    padding: 15px 30px; border: 1px solid var(--accent);
-  }
-  .btn:hover { background: #ff7038; border-color: #ff7038; }
-  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
-  .btn.ghost:hover { background: transparent; border-color: var(--dim); }
-
-  .hint {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--dim); margin-top: 22px; line-height: 1.9;
-  }
-  footer { border-top: 1px solid var(--line); padding: 22px 0; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a, footer span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
-  footer a:hover { color: var(--fg); }
-  [hidden] { display: none !important; }
-  @media (max-width: 520px) { h1 { font-size: 27px; } .card { padding: 34px 22px 28px; } }
+  main { display: flex; align-items: center; padding: 24px 0 72px; }
+  .card { max-width: 480px; margin: 0 auto; overflow: hidden; text-align: center; padding-bottom: 32px; }
+  .card .scene { aspect-ratio: 16 / 11; background: url(/assets/mission-crew.jpg) 50% 14% / 100% auto no-repeat;
+    -webkit-mask: linear-gradient(0deg, transparent, #000 32%); mask: linear-gradient(0deg, transparent, #000 32%); }
+  #bad .scene { background-image: url(/assets/mission-rooftop.jpg); background-position: 50% 20%; }
+  .card > :not(.scene) { margin-left: 24px; margin-right: 24px; }
+  .stamp { font: 700 13px/20px var(--mono); color: var(--green); display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .stamp i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .stamp.bad { color: var(--hard); }
+  h1 { font-size: 56px; line-height: 56px; margin-top: 8px; margin-bottom: 16px; }
+  #bad h1 { font-size: 40px; line-height: 40px; }
+  p.sub { color: var(--dim); margin-bottom: 24px; }
+  .hint { font-size: 14px; line-height: 20px; color: var(--dim); margin-top: 24px; }
 </style>
 </head>
 <body>
 
 <header class="bar">
-  <div class="wrap"><a class="brand" href="/">SIDE<b>QUEST</b></a></div>
+  <div class="wrap"><a class="brand" href="/"><b>SQ</b>SIDE QUEST</a></div>
 </header>
 
 <main>
   <div class="wrap">
 
     <!-- success -->
-    <section class="card" id="ok">
+    <section class="card glass" id="ok">
+      <div class="scene" aria-hidden="true"></div>
       <div class="stamp"><i></i> Email confirmed</div>
       <h1>You&rsquo;re in.</h1>
       <p class="sub">Your account is verified. Open Side Quest and today&rsquo;s dare is waiting.</p>
@@ -101,7 +44,8 @@
     </section>
 
     <!-- failure (expired / already used link) -->
-    <section class="card" id="bad" hidden>
+    <section class="card glass" id="bad" hidden>
+      <div class="scene" aria-hidden="true"></div>
       <div class="stamp bad"><i></i> Link expired</div>
       <h1>That link is no longer valid.</h1>
       <p class="sub" id="badmsg">Confirmation links expire after a short while, and each one only works once. Open the app and request a new confirmation email.</p>
@@ -115,9 +59,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; TUSC Studio</span>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-    <a href="mailto:contact@sidequestcorp.com">Contact</a>
+    <div class="foot-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:contact@sidequestcorp.com">Contact</a></div>
   </div>
 </footer>
 

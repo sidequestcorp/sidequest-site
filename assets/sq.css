@@ -1,0 +1,65 @@
+/* SIDE QUEST shared site styles. Tokens mirror the app (mobile/src/constants/theme.ts). */
+@font-face {
+  font-family: "SQ Display"; font-weight: 100 900;
+  src: local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"),
+       local("RobotoCondensed-Bold"), local("Roboto Condensed Bold"), local("Arial Narrow Bold"), local("Impact");
+}
+:root {
+  --bg: #0b0d10; --sheet: #14181d; --ink: #0a0a0a;
+  --fg: #f4f4f2; --dim: #b4bcc7;
+  --glass: rgba(244,244,242,0.06); --glass-2: rgba(244,244,242,0.12);
+  --line: rgba(244,244,242,0.12);
+  --accent: #ff5b1a; --green: #2ee6a6; --med: #ffc23d; --hard: #ff6b6b;
+  --sheen: linear-gradient(160deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.04) 100%);
+  --drop: 0 16px 32px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.10);
+  --display: "SQ Display", "HelveticaNeue-CondensedBlack", "sans-serif-condensed", "Arial Narrow", Impact, Arial, sans-serif;
+  --mono: "SFMono-Regular", "JetBrains Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+  background:
+    radial-gradient(ellipse 96% 640px at 72% 0, rgba(255,91,26,0.20), rgba(255,91,26,0.06) 48%, transparent),
+    radial-gradient(ellipse 90% 560px at 0 100%, rgba(96,132,168,0.16), transparent),
+    var(--bg);
+  color: var(--fg); font: 500 16px/24px var(--sans);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+::selection { background: var(--accent); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+main { flex: 1; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; text-wrap: balance; }
+.kicker { font: 700 13px/20px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+
+header.bar { position: relative; z-index: 5; }
+header.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 700 13px/20px var(--mono); letter-spacing: 0.2em; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.brand b { background: var(--accent); color: var(--ink); padding: 4px; letter-spacing: 0.08em; }
+.navlink { font: 700 13px/20px var(--mono); letter-spacing: 0.08em; text-decoration: none; color: var(--fg); }
+.navlink:hover { color: var(--accent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 24px;
+  border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--ink);
+  font: 700 14px/20px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; text-align: center;
+  box-shadow: 0 8px 24px rgba(255,91,26,0.32); transition: transform .15s, background .15s;
+}
+.btn:hover { background: #ff7038; transform: translateY(-2px); }
+.btn:active { transform: none; }
+.btn.ghost { background: var(--glass-2); border-color: var(--line); color: var(--fg); box-shadow: none; }
+
+.glass { background: var(--sheen), var(--glass); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--drop); }
+
+footer { border-top: 1px solid var(--line); font: 500 13px/20px var(--mono); color: var(--dim); }
+footer .wrap { min-height: 72px; padding-top: 16px; padding-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+footer a { color: var(--dim); text-decoration: none; padding: 4px 0; }
+footer a:hover { color: var(--accent); }
+.foot-links { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
