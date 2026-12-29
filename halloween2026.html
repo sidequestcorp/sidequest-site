@@ -9,6 +9,9 @@
 <meta property="og:title" content="SIDE QUEST · Halloween 2026" />
 <meta property="og:description" content="Two nights. Pick your quest. Cast your vote." />
 <meta name="theme-color" content="#0b0d10" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <style>
   :root {
     --bg: #0b0d10;
@@ -65,8 +68,8 @@
   /* ---- top bar ---- */
   header.bar { position: relative; z-index: 2; border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
   header.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .brand { font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; font-weight: 700; color: var(--fg); text-decoration: none; }
-  .brand b { background: var(--accent); color: #0a0a0a; padding: 2px 5px; }
+  .brand { display: inline-flex; }
+  .brand img { height: 40px; width: auto; }
   .live {
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
     color: var(--accent-2); display: flex; align-items: center; gap: 8px;
@@ -223,7 +226,6 @@
     --sheen: linear-gradient(160deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.04) 100%);
     --display: "HelveticaNeue-CondensedBlack", "sans-serif-condensed", "Arial Narrow", Impact, Arial, sans-serif;
   }
-  .brand { font-size: 13px; }
   .live, .term, .step, .link, .pick, .chip, .you, .sheet .k, footer span, footer a, .night-head .label, .vote .count small { font-size: 12px; letter-spacing: .04em; }
   header.bar { border-bottom: 0; backdrop-filter: none; }
   header.bar .wrap { height: 72px; }
@@ -254,7 +256,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="/"><b>SQ</b>&nbsp; SIDE QUEST</a>
+    <a class="brand" href="/"><img src="/assets/logo-wordmark.svg" width="139" height="40" alt="Side Quest" /></a>
     <span class="live"><i></i> Votes Live</span>
   </div>
 </header>

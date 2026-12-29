@@ -6,6 +6,9 @@
 <title>SIDE QUEST · The daily dare app</title>
 <meta name="description" content="One dare a day, same one for everyone. Do it, prove it with a photo, earn points. Now in open beta on iPhone." />
 <meta name="theme-color" content="#0b0d10" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <meta property="og:title" content="SIDE QUEST" />
 <meta property="og:description" content="One dare a day. Do it, prove it, earn points. Now in open beta on iPhone." />
 <meta property="og:type" content="website" />
@@ -77,6 +80,7 @@
   @media (max-width: 860px) {
     .hero { min-height: min(100svh, 860px); }
     .hero .art { width: 124vw; right: -12vw; -webkit-mask: linear-gradient(0deg, transparent, #000 32%); mask: linear-gradient(0deg, transparent, #000 32%); }
+    .hero::after { background: linear-gradient(180deg, rgba(11,13,16,.92), rgba(11,13,16,.8) 64px, transparent 136px); }
     .hero .wrap { padding-top: 84vw; padding-bottom: 48px; }
     .hero h1 { font-size: clamp(64px, 22vw, 144px); }
     .hero .tag { font-size: 18px; line-height: 28px; margin: 16px 0 24px; }
@@ -169,7 +173,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="/"><b>SQ</b>SIDE QUEST</a>
+    <a class="brand" href="/"><img src="/assets/logo-wordmark.svg" width="139" height="40" alt="Side Quest" /></a>
     <span class="live"><i></i>Open beta</span>
   </div>
 </header>
